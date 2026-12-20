@@ -1,0 +1,46 @@
+/* Project Luna — Mobile-first responsive adjustments */
+
+@media (max-width: 640px) {
+    .landing-hero {
+        padding: 1.5rem 1rem;
+    }
+
+    .landing-card {
+        padding: 2rem 1.35rem;
+        border-radius: 1.25rem;
+    }
+
+    .luna-moon-orb {
+        top: 1rem;
+        right: 1rem;
+        width: 72px;
+        height: 72px;
+    }
+
+    .confession-stage {
+        padding: 1.5rem 0.9rem 3.25rem;
+    }
+
+    .letter-card,
+    .response-section {
+        border-radius: 1.25rem;
+    }
+
+    .letter-body {
+        line-height: 1.78;
+    }
+
+    .luna-btn {
+        width: 100%;
+    }
+
+    .admin-topbar {
+        padding: 0.9rem 1rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .response-options {
+        grid-template-columns: 1fr;
+    }
+}

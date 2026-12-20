@@ -1,0 +1,476 @@
+/* Project Luna — Moonlit Landscape Hero & Floating Pill Navigation */
+
+.luna-nav-header {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    padding: clamp(1rem, 3vh, 1.85rem) 1rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.luna-nav-shell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    max-width: 100%;
+}
+
+.luna-nav-star {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: #FAF2DE;
+    text-decoration: none;
+    filter: drop-shadow(0 0 10px rgba(255, 240, 198, 0.55));
+    transition: transform 0.3s ease, color 0.25s ease;
+    flex-shrink: 0;
+}
+
+.luna-nav-star:hover,
+.luna-nav-star--active {
+    color: #FFFFFF;
+    transform: rotate(22deg) scale(1.06);
+}
+
+.luna-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.32rem 0.34rem 0.32rem 1.2rem;
+    border-radius: 9999px;
+    background: rgba(17, 20, 44, 0.58);
+    border: 1px solid rgba(249, 234, 241, 0.14);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 12px 32px rgba(4, 6, 12, 0.45);
+}
+
+.luna-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+    margin-right: 0.65rem;
+}
+
+.luna-nav-item {
+    color: rgba(232, 217, 240, 0.72);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition: color 0.22s ease;
+}
+
+.luna-nav-item:hover,
+.luna-nav-item--active {
+    color: #FAF2DE;
+}
+
+.luna-nav-item--active {
+    font-weight: 500;
+    text-shadow: 0 0 14px rgba(249, 234, 241, 0.35);
+}
+
+.luna-nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0.48rem 1.15rem;
+    border-radius: 9999px;
+    background: #FAF0DC;
+    color: #10172D;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 4px 18px rgba(250, 240, 220, 0.24);
+    transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.luna-nav-cta:hover {
+    background: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(250, 240, 220, 0.36);
+}
+
+.luna-nav-mobile-toggle {
+    display: none;
+    min-height: 36px;
+    padding: 0.4rem 0.9rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(232, 217, 240, 0.16);
+    background: rgba(32, 45, 75, 0.48);
+    color: #E8D9F0;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+.luna-mobile-drawer {
+    margin-top: 0.65rem;
+    width: min(92vw, 22rem);
+    padding: 0.65rem;
+    border-radius: 1.25rem;
+    background: rgba(16, 20, 44, 0.92);
+    border: 1px solid rgba(249, 234, 241, 0.16);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 18px 42px rgba(4, 6, 12, 0.72);
+    display: grid;
+    gap: 0.35rem;
+}
+
+.luna-mobile-drawer[hidden] {
+    display: none;
+}
+
+.luna-mobile-link {
+    display: block;
+    padding: 0.65rem 1rem;
+    border-radius: 0.85rem;
+    color: rgba(232, 217, 240, 0.85);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.luna-mobile-link:hover,
+.luna-mobile-link--active {
+    background: rgba(243, 175, 201, 0.14);
+    color: #FAF2DE;
+}
+
+/* Moonscape Landing Stage */
+.moonscape-page {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 22% 38%, rgba(184, 164, 217, 0.16) 0%, transparent 45%),
+        radial-gradient(ellipse at 52% 84%, rgba(165, 110, 128, 0.32) 0%, rgba(56, 36, 74, 0.45) 45%, transparent 72%),
+        linear-gradient(180deg, #070B1A 0%, #141232 52%, #312149 84%, #1A142B 100%);
+}
+
+.moonscape-sky-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.moonscape-illustration {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+/* Wireframe geometric crescent moon */
+.wireframe-moon-wrap {
+    position: absolute;
+    left: clamp(2%, 7vw, 10%);
+    top: clamp(14%, 22vh, 26%);
+    width: clamp(118px, 18vw, 248px);
+    height: clamp(118px, 18vw, 248px);
+    filter: drop-shadow(0 0 28px rgba(255, 242, 198, 0.38));
+}
+
+.wireframe-moon-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Soft textured clouds */
+.moonscape-cloud {
+    position: absolute;
+    opacity: 0.92;
+}
+
+.moonscape-cloud--top {
+    left: clamp(22%, 29vw, 33%);
+    top: clamp(14%, 17vh, 21%);
+    width: clamp(140px, 19vw, 260px);
+}
+
+.moonscape-cloud--lower {
+    left: clamp(24%, 31vw, 35%);
+    bottom: clamp(16%, 22vh, 26%);
+    width: clamp(135px, 17vw, 235px);
+}
+
+.moonscape-cloud--right {
+    right: -2%;
+    top: clamp(26%, 32vh, 36%);
+    width: clamp(160px, 24vw, 330px);
+    opacity: 0.72;
+}
+
+/* Stars & shooting star overlay */
+.moonscape-stars-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes moonscapeTwinkle {
+    0%, 100% {
+        opacity: 0.24;
+        transform: scale(0.74) rotate(-3deg);
+    }
+    45% {
+        opacity: 1;
+        transform: scale(1.22) rotate(3deg);
+    }
+    70% {
+        opacity: 0.55;
+        transform: scale(0.92) rotate(0deg);
+    }
+}
+
+.moonscape-sparkle {
+    transform-box: fill-box;
+    transform-origin: center center;
+    animation: moonscapeTwinkle var(--twinkle-duration, 2.8s) ease-in-out var(--twinkle-delay, 0s) infinite;
+}
+
+.moonscape-sparkle--delayed {
+    --twinkle-delay: -1.4s;
+}
+
+/* Bottom rolling moonlit hills, rocks, and seated stargazer */
+.moonscape-horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: clamp(210px, 39vh, 390px);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.moonscape-horizon-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Center hero typography & cream pill button */
+.moonscape-hero-center {
+    position: relative;
+    z-index: 10;
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.5rem 1.5rem clamp(7.25rem, 20vh, 12.25rem);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.moonscape-hero-center--leaving {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+.moonscape-headline {
+    margin: 0 0 0.9rem;
+    max-width: 19ch;
+    font-family: var(--font-serif);
+    font-size: clamp(2.25rem, 5vw, 4.15rem);
+    font-weight: 500;
+    line-height: 1.07;
+    letter-spacing: -0.016em;
+    color: #FAF4EB;
+    text-shadow: 0 6px 32px rgba(4, 6, 12, 0.72);
+}
+
+.moonscape-subcopy {
+    margin: 0 0 1.65rem;
+    max-width: 31rem;
+    font-size: clamp(0.9rem, 1.7vw, 1rem);
+    font-weight: 300;
+    color: rgba(232, 217, 240, 0.88);
+    text-shadow: 0 2px 14px rgba(4, 6, 12, 0.8);
+}
+
+.luna-cream-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 48px;
+    padding: 0.75rem 1.75rem;
+    border-radius: 9999px;
+    background: #FAF0DC;
+    color: #10172D;
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgba(4, 6, 12, 0.45), 0 0 26px rgba(250, 240, 220, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.luna-cream-pill:hover {
+    background: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(4, 6, 12, 0.55), 0 0 34px rgba(250, 240, 220, 0.45);
+}
+
+/* Dedicated informational / experience sub-pages */
+.luna-subpage-shell {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: clamp(2.25rem, 6vh, 4rem) 1.25rem 4.5rem;
+}
+
+.luna-subpage-hero {
+    text-align: center;
+    max-width: 44rem;
+    margin: 0 auto 2.75rem;
+}
+
+.luna-subpage-title {
+    margin: 0.5rem 0 0.85rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 500;
+    line-height: 1.12;
+    color: #FAF4EB;
+}
+
+.luna-subpage-lead {
+    margin: 0;
+    font-size: 1rem;
+    color: rgba(232, 217, 240, 0.82);
+}
+
+.luna-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+}
+
+.luna-glass-card {
+    padding: 1.65rem 1.5rem;
+    border-radius: 1.35rem;
+    background: linear-gradient(160deg, rgba(32, 45, 75, 0.52) 0%, rgba(16, 23, 45, 0.78) 100%);
+    border: 1px solid rgba(232, 217, 240, 0.16);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-moon);
+}
+
+.luna-glass-card h2,
+.luna-glass-card h3 {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    font-weight: 500;
+    color: #FAF4EB;
+}
+
+.luna-glass-card p {
+    margin: 0;
+    font-size: 0.93rem;
+    color: rgba(232, 217, 240, 0.82);
+    line-height: 1.7;
+}
+
+.luna-step-tag {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    background: rgba(243, 175, 201, 0.14);
+    border: 1px solid rgba(243, 175, 201, 0.34);
+    color: var(--luna-sakura-pink);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.luna-subpage-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+@media (max-width: 760px) {
+    .luna-nav-links {
+        display: none;
+    }
+
+    .luna-nav-mobile-toggle {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .luna-nav-pill {
+        padding: 0.3rem 0.32rem 0.3rem 0.45rem;
+    }
+
+    .wireframe-moon-wrap {
+        left: 6%;
+        top: 12%;
+        width: 108px;
+        height: 108px;
+    }
+
+    .moonscape-cloud--top {
+        left: 38%;
+        top: 13%;
+        width: 135px;
+    }
+
+    .moonscape-cloud--lower {
+        left: 12%;
+        bottom: 24%;
+        width: 125px;
+    }
+
+    .moonscape-hero-center {
+        padding: 3.5rem 1.15rem 10.5rem;
+    }
+
+    .moonscape-horizon {
+        height: 225px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .moonscape-sparkle {
+        animation: none !important;
+    }
+
+    .moonscape-hero-center,
+    .luna-cream-pill,
+    .luna-nav-cta,
+    .luna-nav-star {
+        transition: none !important;
+    }
+}

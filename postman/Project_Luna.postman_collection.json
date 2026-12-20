@@ -1,0 +1,404 @@
+{
+  "info": {
+    "name": "Project Luna — Web Routes & Health Verification",
+    "description": "Verification collection for Project Luna's standard Laravel web routes, CSRF-protected forms, session authentication, and health endpoint. Never commit production passwords or secrets.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Health endpoint returns 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Safe payload indicates operational status', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.status).to.eql('ok');",
+              "    pm.expect(json.service).to.eql('project-luna');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "02 - Public Confession Retrieval (Fetch CSRF & Confession ID)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Confession page returns 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const html = pm.response.text();",
+              "const tokenMatch = html.match(/name=\"_token\"\\s+value=\"([^\"]+)\"/);",
+              "if (tokenMatch) { pm.environment.set('csrf_token', tokenMatch[1]); }",
+              "const confessionMatch = html.match(/name=\"confession_id\"\\s+value=\"(\\d+)\"/);",
+              "if (confessionMatch) { pm.environment.set('confession_id', confessionMatch[1]); }"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "text/html" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/confession",
+          "host": ["{{base_url}}"],
+          "path": ["confession"]
+        }
+      }
+    },
+    {
+      "name": "03 - Response Submission (Valid)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Valid response returns 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "pm.test('Response status is saved', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.status).to.eql('saved');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-CSRF-TOKEN", "value": "{{csrf_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"confession_id\": {{confession_id}},\n  \"response\": \"yes\",\n  \"optional_message\": \"Testing under the moonlight.\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/confession/respond",
+          "host": ["{{base_url}}"],
+          "path": ["confession", "respond"]
+        }
+      }
+    },
+    {
+      "name": "04 - Duplicate Submission Handling (Expect 409)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Duplicate submission returns 409 Conflict', function () {",
+              "    pm.response.to.have.status(409);",
+              "});",
+              "pm.test('Duplicate status returned cleanly', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.status).to.eql('duplicate');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-CSRF-TOKEN", "value": "{{csrf_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"confession_id\": {{confession_id}},\n  \"response\": \"no\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/confession/respond",
+          "host": ["{{base_url}}"],
+          "path": ["confession", "respond"]
+        }
+      }
+    },
+    {
+      "name": "05 - Invalid Response Choice (Expect 422)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Invalid response choice returns 422', function () {",
+              "    pm.response.to.have.status(422);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-CSRF-TOKEN", "value": "{{csrf_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"confession_id\": {{confession_id}},\n  \"response\": \"maybe\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/confession/respond",
+          "host": ["{{base_url}}"],
+          "path": ["confession", "respond"]
+        }
+      }
+    },
+    {
+      "name": "06 - Missing Required Fields (Expect 422)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Missing fields return 422', function () {",
+              "    pm.response.to.have.status(422);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-CSRF-TOKEN", "value": "{{csrf_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "{{base_url}}/confession/respond",
+          "host": ["{{base_url}}"],
+          "path": ["confession", "respond"]
+        }
+      }
+    },
+    {
+      "name": "07 - Invalid Confession ID (Expect 422)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Non-existent confession ID returns 422', function () {",
+              "    pm.response.to.have.status(422);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-CSRF-TOKEN", "value": "{{csrf_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"confession_id\": 999999,\n  \"response\": \"need_time\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/confession/respond",
+          "host": ["{{base_url}}"],
+          "path": ["confession", "respond"]
+        }
+      }
+    },
+    {
+      "name": "08 - Unauthorized Admin Dashboard Access (Expect 401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Unauthenticated dashboard request is rejected with 401', function () {",
+              "    pm.response.to.have.status(401);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/admin/dashboard",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "dashboard"]
+        }
+      }
+    },
+    {
+      "name": "09 - Admin Login Page (Fetch CSRF Token)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Admin login page returns 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const match = pm.response.text().match(/name=\"_token\"\\s+value=\"([^\"]+)\"/);",
+              "if (match) { pm.environment.set('csrf_token', match[1]); }"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "text/html" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/admin/login",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "login"]
+        }
+      }
+    },
+    {
+      "name": "10 - Admin Login (Submit Credentials)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Admin login succeeds (redirects to dashboard or returns 200 after redirect)', function () {",
+              "    pm.expect([200, 302]).to.include(pm.response.code);",
+              "});",
+              "const match = pm.response.text().match(/name=\"_token\"\\s+value=\"([^\"]+)\"/);",
+              "if (match) { pm.environment.set('csrf_token', match[1]); }"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "text/html" },
+          { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+            { "key": "login", "value": "{{admin_login}}", "type": "text" },
+            { "key": "password", "value": "{{admin_password}}", "type": "text" }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/admin/login",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "login"]
+        }
+      }
+    },
+    {
+      "name": "11 - Authorized Admin Dashboard Access",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Authenticated admin receives 200 OK on dashboard', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.text()).to.include('Moonlight Overview');",
+              "});",
+              "const match = pm.response.text().match(/name=\"_token\"\\s+value=\"([^\"]+)\"/);",
+              "if (match) { pm.environment.set('csrf_token', match[1]); }"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "text/html" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/admin/dashboard",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "dashboard"]
+        }
+      }
+    },
+    {
+      "name": "12 - Admin Logout",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Admin logout completes safely', function () {",
+              "    pm.expect([200, 302]).to.include(pm.response.code);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "text/html" },
+          { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "_token", "value": "{{csrf_token}}", "type": "text" }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/admin/logout",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "logout"]
+        }
+      }
+    }
+  ]
+}

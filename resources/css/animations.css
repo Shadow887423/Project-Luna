@@ -1,0 +1,71 @@
+/* Project Luna — Subtle ambient and page-transition animations */
+
+@keyframes lunaFloatSlow {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes lunaMoonPulse {
+    0%, 100% {
+        opacity: 0.82;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+@keyframes lunaLetterStageIn {
+    0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.luna-moon-halo {
+    animation: lunaMoonPulse 7s ease-in-out infinite;
+}
+
+.landing-card {
+    animation: lunaFloatSlow 8s ease-in-out infinite;
+}
+
+.landing-card--leaving {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .luna-moon-halo,
+    .landing-card,
+    .confession-stage--visible {
+        animation: none !important;
+    }
+
+    .landing-card,
+    .luna-btn,
+    .luna-btn-ghost,
+    .response-option,
+    .letter-paragraph--revealed {
+        transition: none !important;
+    }
+
+    .js-enabled .letter-paragraph--pending {
+        opacity: 1;
+        transform: none;
+    }
+}
