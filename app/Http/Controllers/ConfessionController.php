@@ -23,7 +23,7 @@ class ConfessionController extends Controller
         return view('confession.show', [
             'confession' => $confession,
             'responseOptions' => ConfessionResponse::OPTIONS,
-            'alreadyResponded' => $confession->response()->exists(),
+            'alreadyResponded' => $confession->responses()->exists(),
         ]);
     }
 }

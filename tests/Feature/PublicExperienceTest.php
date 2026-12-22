@@ -111,7 +111,8 @@ class PublicExperienceTest extends TestCase
         $response = $this->get(route('confession.show'));
 
         $response->assertStatus(200);
-        $response->assertSee('A response for this letter has already been saved privately.');
+        $response->assertSee('A previous response has already been saved privately.');
+        $response->assertSee('Send Another Response');
         $response->assertDontSee('Private heartfelt reply only for admin');
     }
 

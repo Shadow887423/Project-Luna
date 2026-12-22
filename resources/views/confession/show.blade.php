@@ -76,10 +76,10 @@
             <section class="response-section" aria-labelledby="response-section-title">
                 @if ($alreadyResponded)
                     <h2 id="response-section-title" class="response-heading">
-                        A Gentle Note
+                        Share Another Response
                     </h2>
-                    <p class="response-intro" style="margin-bottom: 0;">
-                        A response for this letter has already been saved privately. You can re-read this letter or replay the sakura bloom anytime.
+                    <p class="response-intro">
+                        A previous response has already been saved privately. If you'd like to share another note or update your answer, you can send one below.
                     </p>
                 @else
                     <h2 id="response-section-title" class="response-heading">
@@ -88,73 +88,73 @@
                     <p class="response-intro">
                         There is no rush and no right or wrong answer. Choose only what feels true to you.
                     </p>
-
-                    @if ($errors->any())
-                        <div class="luna-alert luna-alert--error" role="alert">
-                            <strong>Please check your response:</strong>
-                            <ul>
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-
-                    <form
-                        method="POST"
-                        action="{{ route('response.store') }}"
-                        data-response-form
-                        novalidate
-                    >
-                        @csrf
-                        <input type="hidden" name="confession_id" value="{{ $confession->id }}">
-
-                        <fieldset class="response-options">
-                            <legend class="sr-only">Your voluntary response</legend>
-
-                            @foreach ($responseOptions as $value => $label)
-                                <label class="response-option">
-                                    <input
-                                        type="radio"
-                                        name="response"
-                                        value="{{ $value }}"
-                                        {{ old('response') === $value ? 'checked' : '' }}
-                                        required
-                                    >
-                                    <span class="response-option-text">{{ $label }}</span>
-                                </label>
-                            @endforeach
-                        </fieldset>
-
-                        <div class="luna-field-group">
-                            <label for="optional_message" class="luna-label">
-                                Optional personal note
-                            </label>
-                            <textarea
-                                id="optional_message"
-                                name="optional_message"
-                                class="luna-textarea"
-                                maxlength="2000"
-                                placeholder="Would you like to leave a message?"
-                            >{{ old('optional_message') }}</textarea>
-                            <div class="luna-char-counter" data-char-counter aria-live="polite">
-                                0 / 2,000
-                            </div>
-                        </div>
-
-                        <p class="luna-privacy-note">
-                            Your response will be saved privately so it can be read later. You can also leave without submitting a response.
-                        </p>
-
-                        <button
-                            type="submit"
-                            class="luna-btn"
-                            data-response-submit
-                        >
-                            Send Response
-                        </button>
-                    </form>
                 @endif
+
+                @if ($errors->any())
+                    <div class="luna-alert luna-alert--error" role="alert">
+                        <strong>Please check your response:</strong>
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form
+                    method="POST"
+                    action="{{ route('response.store') }}"
+                    data-response-form
+                    novalidate
+                >
+                    @csrf
+                    <input type="hidden" name="confession_id" value="{{ $confession->id }}">
+
+                    <fieldset class="response-options">
+                        <legend class="sr-only">Your voluntary response</legend>
+
+                        @foreach ($responseOptions as $value => $label)
+                            <label class="response-option">
+                                <input
+                                    type="radio"
+                                    name="response"
+                                    value="{{ $value }}"
+                                    {{ old('response') === $value ? 'checked' : '' }}
+                                    required
+                                >
+                                <span class="response-option-text">{{ $label }}</span>
+                            </label>
+                        @endforeach
+                    </fieldset>
+
+                    <div class="luna-field-group">
+                        <label for="optional_message" class="luna-label">
+                            Optional personal note
+                        </label>
+                        <textarea
+                            id="optional_message"
+                            name="optional_message"
+                            class="luna-textarea"
+                            maxlength="2000"
+                            placeholder="Would you like to leave a message?"
+                        >{{ old('optional_message') }}</textarea>
+                        <div class="luna-char-counter" data-char-counter aria-live="polite">
+                            0 / 2,000
+                        </div>
+                    </div>
+
+                    <p class="luna-privacy-note">
+                        Your response will be saved privately so it can be read later. You can also leave without submitting a response.
+                    </p>
+
+                    <button
+                        type="submit"
+                        class="luna-btn"
+                        data-response-submit
+                    >
+                        {{ $alreadyResponded ? 'Send Another Response' : 'Send Response' }}
+                    </button>
+                </form>
             </section>
         </div>
     </div>

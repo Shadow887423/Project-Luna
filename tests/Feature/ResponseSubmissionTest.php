@@ -111,7 +111,7 @@ class ResponseSubmissionTest extends TestCase
         ])->assertStatus(422)->assertJsonValidationErrors(['confession_id']);
     }
 
-    public function test_duplicate_submission_is_handled_gracefully_without_overwriting(): void
+    public function test_additional_submission_saves_new_response_without_overwriting_existing(): void
     {
         $confession = Confession::factory()->create();
         ConfessionResponse::factory()->create([
@@ -120,27 +120,33 @@ class ResponseSubmissionTest extends TestCase
             'optional_message' => 'Initial answer',
         ]);
 
-        // Web redirect path handles duplicate politely
-        $webDuplicate = $this->post(route('response.store'), [
+        // Web redirect path accepts a follow-up response cleanly
+        $webFollowUp = $this->post(route('response.store'), [
             'confession_id' => $confession->id,
             'response' => ConfessionResponse::RESPONSE_YES,
-            'optional_message' => 'Second attempt',
+            'optional_message' => 'Updated answer',
         ]);
-        $webDuplicate->assertRedirect(route('response.submitted'));
-        $webDuplicate->assertSessionHas('luna_response_status', 'duplicate');
+        $webFollowUp->assertRedirect(route('response.submitted'));
+        $webFollowUp->assertSessionHas('luna_response_status', 'saved');
 
-        // JSON client receives explicit 409 Conflict
-        $jsonDuplicate = $this->postJson(route('response.store'), [
+        // JSON client also succeeds with 201 Created
+        $jsonFollowUp = $this->postJson(route('response.store'), [
             'confession_id' => $confession->id,
             'response' => ConfessionResponse::RESPONSE_YES,
+            'optional_message' => 'Third note',
         ]);
-        $jsonDuplicate->assertStatus(409)->assertJson(['status' => 'duplicate']);
+        $jsonFollowUp->assertStatus(201)->assertJson(['status' => 'saved']);
 
-        $this->assertDatabaseCount('confession_responses', 1);
+        $this->assertDatabaseCount('confession_responses', 3);
         $this->assertDatabaseHas('confession_responses', [
             'confession_id' => $confession->id,
             'response' => ConfessionResponse::RESPONSE_NEED_TIME,
             'optional_message' => 'Initial answer',
+        ]);
+        $this->assertDatabaseHas('confession_responses', [
+            'confession_id' => $confession->id,
+            'response' => ConfessionResponse::RESPONSE_YES,
+            'optional_message' => 'Updated answer',
         ]);
     }
 }
