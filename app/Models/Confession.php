@@ -15,13 +15,19 @@ class Confession extends Model
     public const DEFAULT_TITLE = 'Under the Moonlight';
 
     public const DEFAULT_MESSAGE = <<<'TEXT'
-Hi Mon,
+Hi Mon, 🌙
 
 I guess you weren't expecting something like this, but yeah... I think you might have already suspected something based on my actions, and well, your suspicions were right. I've fallen for you.
 
-And yes, I call you Luna because it reminds me of "Mon." It's a little nickname I came up with for you, and somehow, it just felt right.
+I also know that Frank and I are friends, and that he's someone you used to be with. I'm aware that this might make things a little complicated, especially since I'm expressing my feelings and hoping to pursue something with you. I don't want to put you in an uncomfortable position or make things awkward between anyone. I just hope you understand that my intentions are genuine, and I'm not taking the situation lightly.
+
+And yes, I call you Luna because it sounds like Moon/Mon (your name). Now that I think about it, it's kinda cringy HAHAHA. It's a little nickname I came up with for you, and somehow, it just felt right.
 
 Going back to the confession, I don't know exactly when it happened, but somewhere along the way, the little conversations, your smile, and the moments we shared became something I genuinely looked forward to. Even the smallest things about you somehow manage to make my day better.
+
+I still remember the time we decorated the Christmas tree together. It might have seemed like an ordinary activity, but I genuinely enjoyed spending that time with you. I also remember staying around just to talk with you during the free game booth, especially when you asked me to shuffle Santa Beppo. I still remember you saying, "Naunsa naman ni ang tig-shuffle?" HAHAHA. Well, the truth is, I was getting distracted. I kept looking at you—your smile, your laugh, and just the way you were enjoying yourself. I guess I was more focused on you than on the actual shuffling. They're probably just small moments to you, but they're the kind of moments I find myself remembering and smiling about.
+
+And honestly, I want to get to know more about you. Your likes and dislikes, the little things that make you happy, the things that annoy you, your interests, your dreams, your fears, and even your red flags. Not just the things that are easy to share, but also the little quirks and flaws that make you who you are. I'd love to learn about the things you're comfortable sharing, and understand you more as time goes by, at your own pace. I know there's so much more to you than what I've gotten to know so far, and I'd genuinely love the chance to discover those things.
 
 I love how you can make an ordinary day feel a little more special just by being there. I find myself remembering little things about you, hoping you're doing well, and wishing I could see you smile more often.
 
