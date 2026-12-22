@@ -36,5 +36,8 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::get('/responses/{id}', [DashboardController::class, 'showResponse'])
             ->whereNumber('id')
             ->name('responses.show');
+        Route::delete('/responses/{id}', [DashboardController::class, 'destroyResponse'])
+            ->whereNumber('id')
+            ->name('responses.destroy');
     });
 });

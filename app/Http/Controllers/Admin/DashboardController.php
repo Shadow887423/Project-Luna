@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Confession;
 use App\Models\ConfessionResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -72,5 +74,21 @@ class DashboardController extends Controller
         return view('admin.responses.show', [
             'responseItem' => $response,
         ]);
+    }
+
+    public function destroyResponse(int $id): RedirectResponse
+    {
+        $response = ConfessionResponse::query()->findOrFail($id);
+        $confessionId = $response->confession_id;
+        $response->delete();
+
+        Log::info('Confession response deleted by admin.', [
+            'response_id' => $id,
+            'confession_id' => $confessionId,
+        ]);
+
+        return redirect()
+            ->route('admin.responses.index')
+            ->with('status', 'Response deleted. The confession can now accept a new response.');
     }
 }

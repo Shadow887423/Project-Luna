@@ -32,6 +32,12 @@
             </div>
         </div>
 
+        @if (session('status'))
+            <div class="luna-alert" role="status" style="margin-bottom: 1.25rem; border-color: rgba(167, 243, 208, 0.35); background: rgba(16, 185, 129, 0.12); color: #D1FAE5;">
+                {{ session('status') }}
+            </div>
+        @endif
+
         @if ($responses->isEmpty())
             <p style="margin: 0; color: rgba(232, 217, 240, 0.72);">
                 No responses found for this selection.

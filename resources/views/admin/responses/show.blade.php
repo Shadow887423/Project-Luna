@@ -14,9 +14,24 @@
                 </h1>
             </div>
 
-            <a href="{{ route('admin.responses.index') }}" class="luna-btn-ghost">
-                &larr; Back to Responses
-            </a>
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                <form
+                    method="POST"
+                    action="{{ route('admin.responses.destroy', $responseItem->id) }}"
+                    style="margin: 0;"
+                    onsubmit="return confirm('Delete this response so the confession can accept a new reply?');"
+                >
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="luna-btn-ghost" style="border-color: rgba(244, 114, 148, 0.45); color: #F9A8BE;">
+                        Delete Response
+                    </button>
+                </form>
+
+                <a href="{{ route('admin.responses.index') }}" class="luna-btn-ghost">
+                    &larr; Back to Responses
+                </a>
+            </div>
         </div>
 
         <div style="display: grid; gap: 1.25rem;">
