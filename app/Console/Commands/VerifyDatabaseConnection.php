@@ -7,7 +7,7 @@ use Illuminate\Console\Command;
 
 class VerifyDatabaseConnection extends Command
 {
-    protected $signature = 'luna:db-verify {--require-tls : Fail if the MySQL session does not use TLS}';
+    protected $signature = 'luna:db-verify {--require-tls : Fail if the database session does not use TLS}';
 
     protected $description = 'Safely verify database connectivity, schema readiness, and TLS encryption without exposing credentials';
 
@@ -27,7 +27,7 @@ class VerifyDatabaseConnection extends Command
             if ($result['tls_active']) {
                 $this->info(sprintf('TLS session active (cipher: %s).', $result['tls_cipher']));
             } else {
-                $this->warn('TLS session is NOT active for this MySQL connection.');
+                $this->warn('TLS session is NOT active for this database connection.');
                 if ($this->option('require-tls')) {
                     $this->error('Failing because --require-tls was specified.');
 

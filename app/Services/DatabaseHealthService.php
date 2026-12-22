@@ -37,6 +37,12 @@ class DatabaseHealthService
                 $cipher = is_object($sslRow) ? ($sslRow->Value ?? $sslRow->value ?? '') : '';
                 $tlsActive = is_string($cipher) && $cipher !== '';
                 $tlsCipher = $tlsActive ? $cipher : null;
+            } elseif ($driver === 'pgsql') {
+                $sslRow = $connection->selectOne('SELECT ssl, cipher FROM pg_stat_ssl WHERE pid = pg_backend_pid()');
+                $sslEnabled = is_object($sslRow) && in_array($sslRow->ssl ?? false, [true, 't', 1, '1'], true);
+                $cipher = is_object($sslRow) ? ($sslRow->cipher ?? '') : '';
+                $tlsActive = $sslEnabled;
+                $tlsCipher = $sslEnabled && is_string($cipher) && $cipher !== '' ? $cipher : null;
             }
 
             if ($inspectSchema) {

@@ -25,7 +25,7 @@ return new class extends Migration
             $table->unique('confession_id', 'uq_confession_responses_confession_id');
         });
 
-        if (in_array(DB::getDriverName(), ['mysql', 'mariadb'], true)) {
+        if (in_array(DB::getDriverName(), ['mysql', 'mariadb', 'pgsql'], true)) {
             DB::statement(
                 "ALTER TABLE confession_responses ADD CONSTRAINT chk_confession_response CHECK (response IN ('yes', 'no', 'need_time'))"
             );

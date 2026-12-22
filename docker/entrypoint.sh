@@ -3,16 +3,19 @@ set -eu
 
 export PORT="${PORT:-8080}"
 
-# Materialize Aiven CA certificate if provided via MYSQL_ATTR_SSL_CA_PEM
-if [ -n "${MYSQL_ATTR_SSL_CA_PEM:-}" ]; then
+# Materialize Aiven CA certificate if provided via DB_SSLROOTCERT_PEM or MYSQL_ATTR_SSL_CA_PEM
+CA_PEM_VALUE="${DB_SSLROOTCERT_PEM:-${MYSQL_ATTR_SSL_CA_PEM:-}}"
+if [ -n "$CA_PEM_VALUE" ]; then
     CA_TARGET="/tmp/aiven-ca.pem"
-    if printf '%s' "$MYSQL_ATTR_SSL_CA_PEM" | grep -q "BEGIN CERTIFICATE"; then
-        printf '%s\n' "$MYSQL_ATTR_SSL_CA_PEM" > "$CA_TARGET"
+    if printf '%s' "$CA_PEM_VALUE" | grep -q "BEGIN CERTIFICATE"; then
+        printf '%s\n' "$CA_PEM_VALUE" > "$CA_TARGET"
     else
-        printf '%s' "$MYSQL_ATTR_SSL_CA_PEM" | base64 -d > "$CA_TARGET"
+        printf '%s' "$CA_PEM_VALUE" | base64 -d > "$CA_TARGET"
     fi
     chmod 644 "$CA_TARGET"
     export MYSQL_ATTR_SSL_CA="$CA_TARGET"
+    export DB_SSLROOTCERT="$CA_TARGET"
+    export PGSSLROOTCERT="$CA_TARGET"
 fi
 
 # Render Nginx virtual host using Render's assigned PORT
