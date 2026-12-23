@@ -251,6 +251,26 @@
     --twinkle-delay: -1.4s;
 }
 
+/* Tiny capybara beneath the moon (gentle breathing) */
+@keyframes lunaCapyBreathe {
+    0%, 100% {
+        transform: scaleY(1);
+    }
+    50% {
+        transform: scaleY(1.035);
+    }
+}
+
+.moonscape-capybara-breathe {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: lunaCapyBreathe 4.8s ease-in-out infinite;
+}
+
+.moonscape-capybara-mobile {
+    display: none;
+}
+
 /* Bottom rolling moonlit hills, rocks, and seated stargazer */
 .moonscape-horizon {
     position: absolute;
@@ -460,10 +480,15 @@
     .moonscape-horizon {
         height: 225px;
     }
+
+    .moonscape-capybara-mobile {
+        display: block;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .moonscape-sparkle {
+    .moonscape-sparkle,
+    .moonscape-capybara-breathe {
         animation: none !important;
     }
 

@@ -127,6 +127,58 @@
     animation: sakuraCanopySway 6.5s ease-in-out infinite;
 }
 
+/* Little capybara sitting peacefully beside the sakura tree */
+@keyframes sakuraCapyBreathe {
+    0%, 100% {
+        transform: scaleY(1);
+    }
+    50% {
+        transform: scaleY(1.032);
+    }
+}
+
+@keyframes sakuraCapyBlink {
+    0%, 92%, 100% {
+        transform: scaleY(1);
+    }
+    95%, 97% {
+        transform: scaleY(0.18);
+    }
+}
+
+.sakura-capybara {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    transform: translateY(6px) scale(0.92);
+    transition:
+        opacity 1.1s ease 1.45s,
+        transform 1.15s cubic-bezier(0.22, 1.18, 0.45, 1) 1.45s;
+}
+
+.sakura-stage--grown .sakura-capybara {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.sakura-capybara-body {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+}
+
+.sakura-stage--settled .sakura-capybara-body {
+    animation: sakuraCapyBreathe 5.2s ease-in-out infinite;
+}
+
+.sakura-capybara-eye {
+    transform-box: fill-box;
+    transform-origin: center center;
+}
+
+.sakura-stage--settled .sakura-capybara-eye {
+    animation: sakuraCapyBlink 6.4s ease-in-out infinite;
+}
+
 .sakura-canopy-glow {
     opacity: 0;
     transform-box: fill-box;
@@ -320,7 +372,9 @@
         animation: none !important;
     }
 
-    .sakura-stage--settled .sakura-canopy-sway {
+    .sakura-stage--settled .sakura-canopy-sway,
+    .sakura-stage--settled .sakura-capybara-body,
+    .sakura-stage--settled .sakura-capybara-eye {
         animation: none !important;
     }
 
@@ -335,8 +389,14 @@
     .sakura-blossom,
     .sakura-blossom-petal,
     .sakura-blossom-stamens,
-    .sakura-canopy-glow {
+    .sakura-canopy-glow,
+    .sakura-capybara {
         opacity: 1 !important;
+    }
+
+    .sakura-capybara {
+        transition: none !important;
+        transform: none !important;
     }
 
     .sakura-canopy-glow {

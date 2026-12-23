@@ -161,6 +161,19 @@
                     <stop offset="100%" stop-color="#F6B8C4" stop-opacity="0" />
                 </radialGradient>
 
+                <!-- Warm moonlit capybara fur gradients -->
+                <linearGradient id="sakuraCapyFurMain" x1="18%" y1="0%" x2="88%" y2="100%">
+                    <stop offset="0%" stop-color="#C89F88" />
+                    <stop offset="40%" stop-color="#8A614F" />
+                    <stop offset="85%" stop-color="#563932" />
+                    <stop offset="100%" stop-color="#3B2523" />
+                </linearGradient>
+
+                <linearGradient id="sakuraCapyFurShade" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#6B483D" stop-opacity="0.15" />
+                    <stop offset="100%" stop-color="#2D1B20" stop-opacity="0.62" />
+                </linearGradient>
+
                 <filter id="sakuraSoftGlow" x="-30%" y="-30%" width="160%" height="160%">
                     <feGaussianBlur stdDeviation="2.0" result="blur" />
                     <feMerge>
@@ -287,6 +300,85 @@
                     stroke="url(#sakuraStemMain)"
                     stroke-width="3.0"
                 />
+            </g>
+
+            <!-- Little capybara sitting peacefully beside the sakura tree -->
+            <g transform="translate(476, 586) scale(1.62)">
+                <g class="sakura-capybara">
+                    <g class="sakura-capybara-body">
+                    <!-- Soft ground shadow nestled on mossy base -->
+                    <ellipse cx="23.5" cy="34.2" rx="19.5" ry="3.8" fill="rgba(18, 12, 22, 0.48)" />
+                    <!-- Plump seated body -->
+                    <path
+                        d="M 38.5,33.5 C 44,30.2 45,21.2 40.6,15.2 C 35.8,9.8 27,10 20.2,13.4 C 16.8,15.4 15.2,19.6 15.2,24.6 C 15.2,29.2 17.5,32.5 21.8,33.5 Z"
+                        fill="url(#sakuraCapyFurMain)"
+                    />
+                    <!-- Soft haunch depth shadow -->
+                    <path
+                        d="M 28.5,12 C 35.2,12.2 41,17.4 41.8,25 C 42.2,29 40,32.5 36,33.5 L 25.8,33.5 C 29,29.2 30.2,21.8 28.5,12 Z"
+                        fill="url(#sakuraCapyFurShade)"
+                    />
+                    <!-- Tucked front paws -->
+                    <path d="M 16.2,33.6 C 14.2,33.6 13.6,31.6 15.2,30 C 16.8,28.8 19.2,29.4 20,31.4 C 20.5,32.4 20,33.6 19,33.6 Z" fill="#4A322C" />
+                    <path d="M 22.2,33.6 C 20.2,33.6 19.8,31.6 21.2,30 C 22.6,28.8 24.8,29.4 25.4,31.4 C 25.8,32.4 25.3,33.6 24.4,33.6 Z" fill="#3F2A26" />
+                    <!-- Head gazing calmly toward the sakura tree & blossoms -->
+                    <g transform="rotate(6 18 16)">
+                        <!-- Back ear -->
+                        <ellipse cx="20.8" cy="9.2" rx="2.4" ry="3.1" transform="rotate(-12 20.8 9.2)" fill="#563932" />
+                        <!-- Characteristic boxy rounded capybara head & snout -->
+                        <path
+                            d="M 23.2,18 C 24,13 21.6,9.4 17,9 C 13.4,8.8 9.8,10 6.5,11.6 C 4,12.8 3,14.9 3.4,17.3 C 3.8,19.5 5.6,20.7 8.5,20.7 C 11.6,20.7 15.2,21.3 18.6,20.5 C 21.2,20 22.6,19 23.2,18 Z"
+                            fill="url(#sakuraCapyFurMain)"
+                        />
+                        <!-- Front ear with soft inner shadow -->
+                        <ellipse cx="19.6" cy="10.2" rx="2.5" ry="3.2" transform="rotate(14 19.6 10.2)" fill="#7A5546" />
+                        <ellipse cx="19.2" cy="10.7" rx="1.2" ry="1.8" transform="rotate(14 19.2 10.7)" fill="#4B312C" />
+                        <!-- Blunt dark nose & gentle serene mouth -->
+                        <ellipse cx="5.2" cy="14.7" rx="1.45" ry="1.15" fill="#23151B" />
+                        <path d="M 4.5,17.3 Q 6.2,18.3 7.8,17.6" fill="none" stroke="#23151B" stroke-width="0.85" stroke-linecap="round" />
+                        <!-- Peaceful blushing cheek -->
+                        <ellipse cx="11.2" cy="17.1" rx="2.0" ry="1.1" fill="#F3AFC9" opacity="0.32" />
+                        <!-- Calm eye with subtle blink -->
+                        <g class="sakura-capybara-eye">
+                            <ellipse cx="13.8" cy="13.4" rx="1.18" ry="1.05" fill="#23151B" />
+                            <circle cx="13.4" cy="13.0" r="0.38" fill="#FFF7E2" />
+                        </g>
+                        <!-- Tiny fallen sakura petal resting sweetly on its head -->
+                        <g transform="translate(15.2, 8.7) rotate(-18) scale(0.24)">
+                            <path
+                                d="M 0,0 C -5.5,-12 -18.5,-26 -16,-40 C -13.8,-50.5 -5.8,-52 -1.9,-44.2 L 0,-42.1 L 1.9,-44.2 C 5.8,-52 13.8,-50.5 16,-40 C 18.5,-26 5.5,-12 0,0 Z"
+                                fill="#F9C9D1"
+                                stroke="#DE849D"
+                                stroke-width="1.8"
+                            />
+                        </g>
+                        <!-- Soft sakura-tinted moonlight rim on snout & crown -->
+                        <path
+                            d="M 4.6,12.5 C 7.4,10.7 11.4,9.3 15.8,9.1"
+                            fill="none"
+                            stroke="#FBE4EA"
+                            stroke-width="1.15"
+                            stroke-linecap="round"
+                            opacity="0.76"
+                        />
+                    </g>
+                    <!-- Soft sakura-tinted rim along back -->
+                    <path
+                        d="M 25.5,11.8 C 31.8,10.6 37.6,12.4 40.8,16.8"
+                        fill="none"
+                        stroke="#F9DCE4"
+                        stroke-width="1.1"
+                        stroke-linecap="round"
+                        opacity="0.68"
+                    />
+                    </g>
+                </g>
+            </g>
+
+            <!-- Small foreground grass tufts tucking the capybara softly into the meadow -->
+            <g class="sakura-grass-group">
+                <path class="sakura-grass-blade" style="--item-delay: 2.9s; --leaf-tilt: -8deg;" d="M 498,644 Q 492,633 485,626 Q 494,635 501,644 Z" fill="url(#sakuraGrassGrad)" />
+                <path class="sakura-grass-blade" style="--item-delay: 3.05s; --leaf-tilt: 10deg;" d="M 544,644 Q 552,631 560,624 Q 552,636 547,644 Z" fill="url(#sakuraGrassGrad)" />
             </g>
 
             <!-- Soft blossom mist layers & spreading boughs -->

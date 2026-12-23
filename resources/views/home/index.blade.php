@@ -99,11 +99,36 @@
                 />
             </svg>
 
-            <svg class="moonscape-cloud moonscape-cloud--lower" viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg">
+            <svg class="moonscape-cloud moonscape-cloud--lower" viewBox="0 0 240 130" style="overflow: visible;" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="capyMoonFurGradMobile" x1="18%" y1="0%" x2="88%" y2="100%">
+                        <stop offset="0%" stop-color="#D4AE98" />
+                        <stop offset="42%" stop-color="#805B52" />
+                        <stop offset="100%" stop-color="#2B1C24" />
+                    </linearGradient>
+                </defs>
                 <path
                     d="M 10,122 C 20,76 58,28 106,30 C 142,32 162,56 168,78 C 188,68 214,82 224,110 C 228,118 230,122 230,122 Z"
                     fill="url(#cloudLowerGrad)"
                 />
+                <!-- Tiny capybara resting on lower cloud beneath moon on narrow mobile viewports -->
+                <g class="moonscape-capybara-mobile" transform="translate(80, 0) scale(0.95)">
+                    <g class="moonscape-capybara-breathe">
+                        <ellipse cx="23" cy="33" rx="17" ry="3.2" fill="rgba(42, 24, 42, 0.35)" />
+                        <path d="M 38,32.5 C 43,29.5 44,21 40,15.5 C 35.5,10.5 27,10.5 20.5,13.5 C 17,15.5 15.5,19.5 15.5,24.5 C 15.5,29 17.5,32 21.5,32.5 Z" fill="url(#capyMoonFurGradMobile)" />
+                        <path d="M 16.5,32.8 C 14.5,32.8 14,31 15.5,29.6 C 17,28.6 19.2,29 20,31 C 20.5,32 20,32.8 19,32.8 Z" fill="#4A3232" />
+                        <g transform="rotate(10 18 16)">
+                            <ellipse cx="20.6" cy="9.2" rx="2.3" ry="3" fill="#4F3635" />
+                            <path d="M 22.8,17.8 C 23.6,12.8 21.2,9.4 17,9 C 13.4,8.8 9.8,10 6.8,11.4 C 4.2,12.6 3.2,14.8 3.6,17 C 4,19.2 5.8,20.4 8.5,20.4 C 11.6,20.4 15.2,21 18.6,20.3 C 21,19.8 22.4,18.9 22.8,17.8 Z" fill="url(#capyMoonFurGradMobile)" />
+                            <ellipse cx="19.6" cy="10.2" rx="2.4" ry="3.1" fill="#6E4E47" />
+                            <ellipse cx="5.2" cy="14.5" rx="1.4" ry="1.05" fill="#23151B" />
+                            <ellipse cx="13.8" cy="13.3" rx="1.1" ry="0.95" fill="#23151B" />
+                            <circle cx="13.4" cy="12.9" r="0.35" fill="#FFF7DA" />
+                            <path d="M 4.6,12.4 C 7.4,10.6 11.8,9.2 17.2,9 C 19.8,8.9 21.4,9.8 22.2,11.2" fill="none" stroke="#FFF0C4" stroke-width="1.2" stroke-linecap="round" opacity="0.88" />
+                        </g>
+                        <path d="M 25.5,11.8 C 31.8,10.8 37.5,12.6 40.6,16.8" fill="none" stroke="#FFF0C4" stroke-width="1.15" stroke-linecap="round" opacity="0.78" />
+                    </g>
+                </g>
             </svg>
 
             <svg class="moonscape-cloud moonscape-cloud--right" viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
@@ -189,6 +214,16 @@
                             <stop offset="45%" stop-color="#9A7280" />
                             <stop offset="100%" stop-color="#181224" />
                         </linearGradient>
+                        <linearGradient id="capyMoonFurGrad" x1="18%" y1="0%" x2="88%" y2="100%">
+                            <stop offset="0%" stop-color="#E6C3A8" />
+                            <stop offset="38%" stop-color="#8A6156" />
+                            <stop offset="82%" stop-color="#3E2A31" />
+                            <stop offset="100%" stop-color="#1D1422" />
+                        </linearGradient>
+                        <linearGradient id="capyMoonShadeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4A323A" stop-opacity="0.2" />
+                            <stop offset="100%" stop-color="#160F1C" stop-opacity="0.65" />
+                        </linearGradient>
                     </defs>
 
                     <!-- Distant rolling ridge -->
@@ -202,6 +237,61 @@
                         d="M -20,270 Q 170,215 395,280 Q 640,348 855,236 Q 1080,142 1460,215 L 1460,385 L -20,385 Z"
                         fill="url(#hillMidGrad)"
                     />
+
+                    <!-- Tiny capybara sitting beneath the crescent moon on the moonlit dune crest -->
+                    <g class="moonscape-capybara-desktop" transform="translate(194, 213) scale(0.96)">
+                        <g class="moonscape-capybara-breathe">
+                            <!-- Soft ridge shadow -->
+                            <ellipse cx="23" cy="33.5" rx="18.5" ry="3.4" fill="rgba(16, 10, 24, 0.5)" />
+                            <!-- Plump seated body -->
+                            <path
+                                d="M 38.5,33 C 43.8,29.8 44.8,21 40.5,15 C 35.8,9.8 27,10 20.2,13.2 C 16.8,15.2 15.2,19.4 15.2,24.4 C 15.2,29 17.4,32.2 21.6,33 Z"
+                                fill="url(#capyMoonFurGrad)"
+                            />
+                            <!-- Subtle haunch contour shadow -->
+                            <path
+                                d="M 28.5,12 C 35,12.2 40.8,17.2 41.6,24.8 C 42,28.8 39.8,32.2 35.8,33 L 26,33 C 29,29 30.2,21.5 28.5,12 Z"
+                                fill="url(#capyMoonShadeGrad)"
+                            />
+                            <!-- Tucked front paws -->
+                            <path d="M 16.2,33 C 14.2,33 13.6,31.2 15.2,29.6 C 16.8,28.4 19.2,29 20,31 C 20.5,32 20,33 19,33 Z" fill="#3D2930" />
+                            <path d="M 22,33 C 20.2,33 19.8,31.2 21.2,29.6 C 22.6,28.4 24.8,29 25.4,31 C 25.8,32 25.3,33 24.4,33 Z" fill="#332128" />
+                            <!-- Head tilted gently upward toward the crescent moon -->
+                            <g transform="rotate(11 18 16)">
+                                <ellipse cx="20.6" cy="9.2" rx="2.4" ry="3.1" transform="rotate(-10 20.6 9.2)" fill="#4D3435" />
+                                <path
+                                    d="M 23,18 C 23.8,13 21.4,9.4 17,9 C 13.4,8.8 9.8,10 6.6,11.5 C 4,12.7 3,14.8 3.4,17.2 C 3.8,19.4 5.6,20.6 8.5,20.6 C 11.6,20.6 15.2,21.2 18.6,20.4 C 21,19.9 22.5,19 23,18 Z"
+                                    fill="url(#capyMoonFurGrad)"
+                                />
+                                <ellipse cx="19.6" cy="10.2" rx="2.5" ry="3.2" transform="rotate(14 19.6 10.2)" fill="#735048" />
+                                <ellipse cx="19.2" cy="10.7" rx="1.2" ry="1.8" transform="rotate(14 19.2 10.7)" fill="#40292D" />
+                                <!-- Blunt dark nose & tiny calm mouth -->
+                                <ellipse cx="5.2" cy="14.6" rx="1.45" ry="1.1" fill="#21141B" />
+                                <path d="M 4.4,17.2 Q 6.1,18.2 7.7,17.6" fill="none" stroke="#21141B" stroke-width="0.85" stroke-linecap="round" />
+                                <!-- Serene tiny eye with soft moonlight catchlight -->
+                                <ellipse cx="13.8" cy="13.3" rx="1.15" ry="1.0" fill="#21141B" />
+                                <circle cx="13.4" cy="12.9" r="0.38" fill="#FFF7DA" />
+                                <!-- Golden moonlight rim along snout & crown -->
+                                <path
+                                    d="M 4.6,12.5 C 7.4,10.7 11.8,9.2 17.2,9 C 19.8,8.9 21.6,9.9 22.4,11.3"
+                                    fill="none"
+                                    stroke="#FFF0C4"
+                                    stroke-width="1.3"
+                                    stroke-linecap="round"
+                                    opacity="0.9"
+                                />
+                            </g>
+                            <!-- Golden moonlight rim along back -->
+                            <path
+                                d="M 25.5,11.8 C 31.8,10.6 37.6,12.4 40.8,16.8"
+                                fill="none"
+                                stroke="#FFF0C4"
+                                stroke-width="1.25"
+                                stroke-linecap="round"
+                                opacity="0.82"
+                            />
+                        </g>
+                    </g>
 
                     <!-- Foreground left slope -->
                     <path
