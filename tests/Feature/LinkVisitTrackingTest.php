@@ -119,4 +119,31 @@ class LinkVisitTrackingTest extends TestCase
 
         $this->assertDatabaseCount('link_visits', 0);
     }
+
+    public function test_live_dashboard_endpoint_requires_admin_and_returns_latest_data(): void
+    {
+        $this->getJson(route('admin.dashboard.live'))->assertStatus(401);
+
+        $admin = AdminUser::factory()->create();
+        $confession = Confession::factory()->create();
+
+        LinkVisit::query()->create([
+            'page' => LinkVisit::PAGE_CONFESSION,
+            'confession_id' => $confession->id,
+            'visitor_token' => hash('sha256', 'visitor-live'),
+            'device_type' => 'Mobile',
+            'browser' => 'Facebook App',
+            'referrer_host' => 'l.messenger.com',
+            'opened_at' => now(),
+        ]);
+
+        $this->actingAs($admin, 'admin')
+            ->getJson(route('admin.dashboard.live'))
+            ->assertStatus(200)
+            ->assertJsonPath('visit_stats.total_opens', 1)
+            ->assertJsonPath('visit_stats.letter_opens', 1)
+            ->assertJsonPath('visit_stats.unique_visitors', 1)
+            ->assertJsonPath('recent_visits.0.browser', 'Facebook App')
+            ->assertJsonPath('recent_visits.0.referrer_host', 'l.messenger.com');
+    }
 }

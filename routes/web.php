@@ -32,6 +32,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::middleware('admin.auth')->group(function (): void {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/dashboard/live', [DashboardController::class, 'live'])->name('dashboard.live');
         Route::get('/responses', [DashboardController::class, 'responses'])->name('responses.index');
         Route::get('/responses/{id}', [DashboardController::class, 'showResponse'])
             ->whereNumber('id')
