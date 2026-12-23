@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Confession;
 use App\Models\ConfessionResponse;
+use App\Models\LinkVisit;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -37,9 +38,26 @@ class DashboardController extends Controller
             ->limit(5)
             ->get();
 
+        $totalOpens = LinkVisit::query()->count();
+        $letterOpens = LinkVisit::query()->where('page', LinkVisit::PAGE_CONFESSION)->count();
+        $uniqueVisitors = LinkVisit::query()->whereNotNull('visitor_token')->distinct('visitor_token')->count('visitor_token');
+        $lastOpen = LinkVisit::query()->latest('opened_at')->first();
+        $recentVisits = LinkVisit::query()->latest('opened_at')->limit(15)->get();
+
+        $visitStats = [
+            'total_opens' => $totalOpens,
+            'letter_opens' => $letterOpens,
+            'unique_visitors' => $uniqueVisitors,
+            'last_open' => $lastOpen,
+        ];
+
         return view('admin.dashboard', [
             'stats' => $stats,
             'recentResponses' => $recentResponses,
+            'visitStats' => $visitStats,
+            'recentVisits' => $recentVisits,
+            'displayTimezone' => (string) config('services.luna.display_timezone', 'Asia/Manila'),
+            'webhookConfigured' => is_string(config('services.luna.notify_webhook_url')) && trim((string) config('services.luna.notify_webhook_url')) !== '',
         ]);
     }
 
@@ -90,5 +108,16 @@ class DashboardController extends Controller
         return redirect()
             ->route('admin.responses.index')
             ->with('status', 'Response deleted. The confession can now accept a new response.');
+    }
+
+    public function clearVisits(): RedirectResponse
+    {
+        LinkVisit::query()->delete();
+
+        Log::info('Link visit history cleared by admin.');
+
+        return redirect()
+            ->route('admin.dashboard')
+            ->with('status', 'Link open history cleared.');
     }
 }

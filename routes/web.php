@@ -39,5 +39,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::delete('/responses/{id}', [DashboardController::class, 'destroyResponse'])
             ->whereNumber('id')
             ->name('responses.destroy');
+        Route::delete('/visits', [DashboardController::class, 'clearVisits'])
+            ->name('visits.clear');
     });
 });

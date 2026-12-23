@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'luna' => [
+        'notify_webhook_url' => env('LUNA_NOTIFY_WEBHOOK_URL'),
+        'display_timezone' => env('LUNA_DISPLAY_TIMEZONE', 'Asia/Manila'),
+    ],
+
 ];
