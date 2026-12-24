@@ -155,9 +155,23 @@ const MUSIC = {
         const track = this.tracks[key];
         if (!track) return null;
 
-        const audio = new Audio(track.src);
+        const audio = document.createElement('audio');
         audio.setAttribute('data-music-key', key);
         audio.preload = 'auto';
+        audio.loop = true;
+
+        // Add source element explicitly for robust browser support
+        const source = document.createElement('source');
+        source.src = track.src;
+        // Guess MIME type
+        if (track.src.endsWith('.mp3')) {
+            source.type = 'audio/mpeg';
+        } else if (track.src.endsWith('.wav')) {
+            source.type = 'audio/wav';
+        } else if (track.src.endsWith('.ogg')) {
+            source.type = 'audio/ogg';
+        }
+        audio.appendChild(source);
 
         // Store volume in case we need to restore
         audio.volume = track.volume;
