@@ -141,10 +141,9 @@ const MUSIC = {
 
     // Get or create an audio element for a track
     getAudioElement(key) {
-        // Remove any existing audio with this key
-        const existing = document.querySelector(`[data-music-key="${key}"]`);
+        let existing = document.querySelector(`[data-music-key="${key}"]`);
         if (existing) {
-            existing.remove();
+            return existing;
         }
 
         const track = this.tracks[key];
@@ -152,7 +151,7 @@ const MUSIC = {
 
         const audio = new Audio(track.src);
         audio.setAttribute('data-music-key', key);
-        audio.preload = 'metadata';
+        audio.preload = 'auto';
 
         // Store volume in case we need to restore
         audio.volume = track.volume;
@@ -169,7 +168,7 @@ const MUSIC = {
             this.updateControlState();
         });
 
-        audio.addEventListener(' ended', () => {
+        audio.addEventListener('ended', () => {
             this.isPlaying = false;
             this.updateControlState();
         });
@@ -180,6 +179,7 @@ const MUSIC = {
             this.updateControlState();
         });
 
+        document.body.appendChild(audio);
         return audio;
     },
 
@@ -233,13 +233,14 @@ const MUSIC = {
     togglePlay() {
         if (!this.currentTrack) return;
 
-        const audio = this.getAudioElement(this.currentTrack.key);
+        // Use the active element or look up by key
+        const audio = document.querySelector(`[data-music-key="${this.currentTrack.key}"]`) || this.getAudioElement(this.currentTrack.key);
         if (!audio) return;
 
         if (this.isPlaying) {
             audio.pause();
         } else {
-            audio.play();
+            audio.play().catch(e => console.error("Toggle play error", e));
         }
         this.isPlaying = !this.isPlaying;
         this.updateControlState();
