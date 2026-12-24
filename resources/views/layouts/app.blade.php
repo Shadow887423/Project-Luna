@@ -66,5 +66,13 @@
     </main>
 
     @stack('scripts')
+    <div class="luna-music-control" role="region" aria-label="Music controls">
+        <button type="button" class="luna-music-play" aria-label="Play/pause music">
+            &#9658;
+        </button>
+        <button type="button" class="luna-music-mute" aria-label="Mute/unmute music" disabled>
+            🔊
+        </button>
+    </div>
 </body>
 </html>

@@ -9,6 +9,7 @@ export default defineConfig({
                 'resources/css/sakura-animation.css',
                 'resources/js/app.js',
                 'resources/js/sakura-bloom.js',
+                'resources/js/music.js',
             ],
             refresh: true,
         }),

@@ -9,4 +9,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initLandingTransition();
     initConfessionReveal();
     initResponseForm();
+    MUSIC.init();
 });

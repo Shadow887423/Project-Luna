@@ -55,6 +55,11 @@ export function initConfessionReveal() {
             sakuraStage.classList.add('sakura-stage--hidden');
         }
         revealLetter(true);
+        
+        // Transition music from Bloom to Risk It All when confession page becomes active
+        if (window.MUSIC && window.MUSIC.transitionToRiskItAll) {
+            window.MUSIC.transitionToRiskItAll();
+        }
     }
 
     window.addEventListener('sakuraBloomComplete', () => {

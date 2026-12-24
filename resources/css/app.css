@@ -3,3 +3,41 @@
 @import './landing-moonscape.css';
 @import './animations.css';
 @import './responsive.css';
+
+/* Music control */
+.luna-music-control {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.luna-music-control .luna-music-play,
+.luna-music-control .luna-music-mute {
+    min-height: 44px;
+    width: 44px;
+    padding: 0;
+    border-radius: 9999px;
+    border: 1px solid var(--luna-border-soft);
+    background: rgba(16, 23, 45, 0.6);
+    color: var(--luna-starlight-silver);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.luna-music-control .luna-music-play:hover,
+.luna-music-control .luna-music-mute:hover {
+    border-color: var(--luna-sakura-pink);
+    background: rgba(32, 45, 75, 0.8);
+}
+
+.luna-music-control .luna-music-play:focus-visible,
+.luna-music-control .luna-music-mute:focus-visible {
+    outline: 2px solid var(--luna-sakura-pink);
+    outline-offset: 2px;
+}
