@@ -44,6 +44,10 @@ const MUSIC = {
         this.currentTrack = this.tracks.clair_de_lune;
         this.cacheElements();
         this.bindEvents();
+        
+        // Log the file paths for verification
+        console.log("Loading tracks:", this.tracks);
+        
         this.attemptAutoplay();
     },
 
@@ -111,9 +115,11 @@ const MUSIC = {
 
         // Return the promise to check if autoplay was allowed
         const playPromise = audio.play();
+        console.log("Attempting play for:", this.currentTrack.key, "Promise:", playPromise);
 
         if (playPromise !== undefined) {
             playPromise.then(() => {
+                console.log("Autoplay successful for:", this.currentTrack.key);
                 this.isPlaying = true;
                 this.updateControlState();
                 // Hide entrance screen if shown
@@ -124,7 +130,7 @@ const MUSIC = {
                     if (style) style.remove();
                 }
             }).catch((error) => {
-                console.log('Autoplay blocked, will enable on user interaction');
+                console.error('Autoplay blocked:', error);
                 this.isPlaying = false;
                 this.updateControlState();
                 // Show entrance screen if not already shown
